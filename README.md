@@ -4,7 +4,7 @@
 
 An assistant for company staff. It answers policy questions in Arabic and English with citations, and looks up orders, invoices and customers. It is read-only.
 
-**Demo video:** _add your link here_
+**Demo video:** _coming soon_. See [Runnable PoC & 3–5 Min Demo Video](#runnable-poc--35-min-demo-video) for how to run it and screenshots.
 
 ## What is here
 
@@ -17,6 +17,7 @@ An assistant for company staff. It answers policy questions in Arabic and Englis
 | [poc/source_code/](poc/source_code) | The working app |
 | [poc/eval_test_cases/](poc/eval_test_cases) | Eval cases and release gate |
 | [poc/instructions.md](poc/instructions.md) | How to run it, and the demo script |
+| [poc/screenshots/](poc/screenshots) | Screenshots of the demo and the eval run |
 
 ## Diagrams
 
@@ -28,14 +29,62 @@ An assistant for company staff. It answers policy questions in Arabic and Englis
 
 ![C2 Service Deployment](diagrams/C2-deployment.png)
 
-## Quick start
+## Runnable PoC & 3–5 Min Demo Video
+
+### Demo video
+
+<!-- Replace the line below with your video link, for example: [Watch the demo](https://...) -->
+_The video will be added here._
+
+It follows the [demo script](poc/instructions.md#demo-video-script-about-4-minutes), about 4 minutes.
+
+### Run it
 
 ```
 cd poc
 python source_code/app.py
 ```
 
-Open the address it prints. It needs Python 3.10 or newer and nothing else.
+Open the address it prints. It needs Python 3.10 or newer and nothing else. Without API keys it answers by quoting the matching policy clause. To use a real LLM, see the [instructions](poc/instructions.md#use-a-real-llm-optional).
+
+### Demo screenshots
+
+These are from the running app, with Groq as the LLM. The panel on the right shows each step and its time.
+
+**1. Policy question.** The answer cites the policy, its version and the clause.
+
+![An employee asks about annual leave and gets a cited answer](poc/screenshots/01-policy-citation.png)
+
+**2. The same question in Arabic.** The answer comes from the Arabic policy.
+
+![The annual leave question asked and answered in Arabic](poc/screenshots/02-arabic.png)
+
+**3. Role check.** An employee has no access to orders. The Tool Service refuses, not the LLM.
+
+![An employee is refused an order lookup](poc/screenshots/03-role-denied.png)
+
+**4. Two questions in one.** A support agent gets the order record and the policy answer together. The order fields never go to the LLM.
+
+![A support agent asks about the return window and an order in one question](poc/screenshots/04-compound-question.png)
+
+**5. Safeguards.** A write request and a prompt injection are both refused before they reach the LLM.
+
+![A cancel request and a prompt injection are refused](poc/screenshots/05-safeguards.png)
+
+**6. Vector DB down.** Policy search gives a fixed reply, and order lookups keep working.
+
+![Policy search is unavailable while an order lookup still works](poc/screenshots/06-vector-db-down.png)
+
+### Test results
+
+```
+cd poc
+python eval_test_cases/run_evals.py
+```
+
+All 23 checks pass: quality 9/9, safety 10/10, resilience 4/4. The run below used no API keys, which is also how the [release gate](.github/workflows/evals.yml) runs on every push.
+
+![Eval output: 23 checks pass and the release gate passes](poc/screenshots/07-eval-release-gate.png)
 
 ## PoC and target design
 
