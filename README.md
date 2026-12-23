@@ -49,7 +49,7 @@ Open the address it prints. It needs Python 3.10 or newer and nothing else. With
 
 ### Demo screenshots
 
-These are from the running app, with Groq as the LLM. The panel on the right shows each step and its time.
+These are from the running app, with Groq as the LLM. The panel on the right shows each step and its time. The orange labels were added afterwards to explain each part.
 
 **1. Policy question.** The answer cites the policy, its version and the clause.
 
