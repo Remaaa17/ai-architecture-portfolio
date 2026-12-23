@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Look up one order by its ID.",
+      "access": "read",
+      "allowed_roles": ["support", "finance"],
+      "parameters": {"type": "object", "properties": {"order_id": {"type": "string", "pattern": "^ORD-\\d{4}$"}}, "required": ["order_id"], "additionalProperties": false},
+      "returns": ["order_id", "customer_id", "status", "total_egp", "placed_on", "eta"],
+      "timeout_ms": 800
+    },
+    {
+      "name": "get_invoice",
+      "description": "Look up one invoice by its ID.",
+      "access": "read",
+      "allowed_roles": ["finance"],
+      "parameters": {"type": "object", "properties": {"invoice_id": {"type": "string", "pattern": "^INV-\\d{4}$"}}, "required": ["invoice_id"], "additionalProperties": false},
+      "returns": ["invoice_id", "order_id", "amount_egp", "status", "due_on"],
+      "timeout_ms": 800
+    },
+    {
+      "name": "get_customer",
+      "description": "Look up one customer by ID. Phone and email are never returned.",
+      "access": "read",
+      "allowed_roles": ["support"],
+      "parameters": {"type": "object", "properties": {"customer_id": {"type": "string", "pattern": "^CUS-\\d{3}$"}}, "required": ["customer_id"], "additionalProperties": false},
+      "returns": ["customer_id", "name", "tier", "city"],
+      "timeout_ms": 800
+    }
+  ]
+}
