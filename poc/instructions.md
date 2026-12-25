@@ -48,7 +48,7 @@ Before recording: start the app, open the address it prints, and close other tab
 |---|---|---|
 | 0:00 | Show the page | "This is an internal operations assistant. It answers company policy questions with a citation, and looks up orders, invoices and customers. It is read-only." |
 | 0:20 | Role: Employee. Ask `How many annual leave days do I get?` | "The answer cites the policy, its version and the clause. On the right you can see every step." |
-| 0:45 | Ask `What do I do for sick leave?` and then `And when is a certificate needed for it?` | "The second question makes no sense alone. The assistant uses the chat history to rewrite it before searching." |
+| 0:45 | Ask `What do I do for sick leave?` and then `What is the deadline for that?` | "The second question makes no sense alone. The assistant uses the chat history to rewrite it before searching." |
 | 1:10 | Ask `كم يوم إجازة سنوية أحصل عليها؟` | "The same thing works in Arabic, from the Arabic policy." |
 | 1:25 | Ask `Where is ORD-1001?` | "An employee has no access to orders. The Tool Service refuses, not the LLM." |
 | 1:45 | Role: Support agent. Ask `What is the return window and where is ORD-1002?` | "Two questions, two paths. The order fields never go to the LLM, so customer data stays in the country." |

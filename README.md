@@ -4,7 +4,7 @@
 
 An assistant for company staff. It answers policy questions in Arabic and English with citations, and looks up orders, invoices and customers. It is read-only.
 
-**Demo video:** _coming soon_. See [Runnable PoC & 3–5 Min Demo Video](#runnable-poc--35-min-demo-video) for how to run it and screenshots.
+**Demo video:** [poc/demo-video.mp4](poc/demo-video.mp4) (3 min 18 s, captions, no sound). See [Runnable PoC & 3–5 Min Demo Video](#runnable-poc--35-min-demo-video) for how to run it and screenshots.
 
 ## What is here
 
@@ -33,10 +33,9 @@ An assistant for company staff. It answers policy questions in Arabic and Englis
 
 ### Demo video
 
-<!-- Replace the line below with your video link, for example: [Watch the demo](https://...) -->
-_The video will be added here._
+[Watch the demo video](poc/demo-video.mp4) (3 min 18 s, captions, no sound). If GitHub does not play it in the browser, download the file. It was recorded without API keys, so the answers quote the policy text.
 
-It follows the [demo script](poc/instructions.md#demo-video-script-about-4-minutes), about 4 minutes.
+It follows the [demo script](poc/instructions.md#demo-video-script-about-4-minutes).
 
 ### Run it
 
