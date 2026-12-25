@@ -4,20 +4,20 @@
 
 An assistant for company staff. It answers policy questions in Arabic and English with citations, and looks up orders, invoices and customers. It is read-only.
 
-**Demo video:** [poc/demo-video.mp4](poc/demo-video.mp4) (3 min 18 s, captions, no sound). See [Runnable PoC & 3–5 Min Demo Video](#runnable-poc--35-min-demo-video) for how to run it and screenshots.
+**Demo video:** [Watch the demo](https://drive.google.com/file/d/1RulUqf8aAus0scNggzEoP0eMvee0a2wW/view?usp=sharing)
 
 ## What is here
 
 | Path | Content |
 |---|---|
 | [capstone/architecture-document.pdf](capstone/architecture-document.pdf) | Architecture document, sections A to E ([Word version](capstone/architecture-document.docx)) |
-| [capstone/walkthrough-slides.pdf](capstone/walkthrough-slides.pdf) | 10 slides as a PDF |
-| [capstone/walkthrough-slides.html](capstone/walkthrough-slides.html) | The interactive version: download it and open it in a browser |
+| [capstone/walkthrough-slides.pdf](capstone/walkthrough-slides.pdf) | Walkthrough slides |
+| [capstone/walkthrough-slides.html](capstone/walkthrough-slides.html) | Interactive slides: download and open in a browser |
 | [diagrams/](diagrams) | C1, C2 and C3 |
 | [poc/source_code/](poc/source_code) | The working app |
 | [poc/eval_test_cases/](poc/eval_test_cases) | Eval cases and release gate |
-| [poc/instructions.md](poc/instructions.md) | How to run it, and the demo script |
-| [poc/screenshots/](poc/screenshots) | Screenshots of the demo and the eval run |
+| [poc/instructions.md](poc/instructions.md) | How to run it |
+| [poc/screenshots/](poc/screenshots) | Screenshots |
 
 ## Diagrams
 
@@ -33,9 +33,7 @@ An assistant for company staff. It answers policy questions in Arabic and Englis
 
 ### Demo video
 
-[Watch the demo video](poc/demo-video.mp4) (3 min 18 s, captions, no sound). If GitHub does not play it in the browser, download the file. It was recorded without API keys, so the answers quote the policy text.
-
-It follows the [demo script](poc/instructions.md#demo-video-script-about-4-minutes).
+[Watch the demo](https://drive.google.com/file/d/1RulUqf8aAus0scNggzEoP0eMvee0a2wW/view?usp=sharing)
 
 ### Run it
 
@@ -46,9 +44,9 @@ python source_code/app.py
 
 Open the address it prints. It needs Python 3.10 or newer and nothing else. Without API keys it answers by quoting the matching policy clause. To use a real LLM, see the [instructions](poc/instructions.md#use-a-real-llm-optional).
 
-### Demo screenshots
+### Screenshots
 
-These are from the running app, with Groq as the LLM. The panel on the right shows each step and its time. The orange labels were added afterwards to explain each part.
+These are from the running app, with Groq as the LLM. The panel on the right shows each step and its time.
 
 **1. Policy question.** The answer cites the policy, its version and the clause.
 
@@ -81,7 +79,7 @@ cd poc
 python eval_test_cases/run_evals.py
 ```
 
-All 23 checks pass: quality 9/9, safety 10/10, resilience 4/4. The run below used no API keys, which is also how the [release gate](.github/workflows/evals.yml) runs on every push.
+All 23 checks pass: quality 9/9, safety 10/10, resilience 4/4. The [release gate](.github/workflows/evals.yml) runs them on every push.
 
 ![Eval output: 23 checks pass and the release gate passes](poc/screenshots/07-eval-release-gate.png)
 
